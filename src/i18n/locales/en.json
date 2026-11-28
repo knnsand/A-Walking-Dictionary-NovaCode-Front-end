@@ -78,7 +78,8 @@
       "viewWords": "View the words of deck {{name}}"
     },
     "errors": {
-      "changeStateFailed": "Could not change the deck status."
+      "changeStateFailed": "Could not change the deck status.",
+      "DECK_HAS_CARDS": "This deck has cards and can't be deleted. Close it instead."
     }
   },
   "regionalVariants": {
