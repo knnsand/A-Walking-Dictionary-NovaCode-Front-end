@@ -125,12 +125,7 @@ test.describe('HU-4.1 — Estudiar con repetición espaciada', () => {
 });
 
 test.describe('HU-4.2 — Sugerir familias de palabras', () => {
-  // Error conocido del back: WordnetCacheRepository lee las columnas `categoria_gramatical` y
-  // `familia` de wordnet_cache, pero init.sql no las crea. Toda consulta responde 500
-  // ("column categoria_gramatical does not exist"). Cuando se corrija, quitar los test.fail.
-
   test('CA-4.2.1 Al girar la tarjeta se ven palabras relacionadas de WordNet', async ({ page, context }) => {
-    test.fail(true, 'wordnet_cache de init.sql no tiene categoria_gramatical ni familia (500)');
     await abrirEstudio(page, context, 'maria');
     await page.getByRole('button', { name: 'Flip card' }).click();
 
@@ -141,14 +136,12 @@ test.describe('HU-4.2 — Sugerir familias de palabras', () => {
   });
 
   test('CA-4.2.2 La segunda consulta de una palabra se entrega desde wordnet_cache', async () => {
-    test.fail(true, 'wordnet_cache de init.sql no tiene categoria_gramatical ni familia (500)');
     await api('GET', '/enrichment/family/thread', 'maria');
     const segunda = await api('GET', '/enrichment/family/thread', 'juan'); // cualquier usuario
     expect(segunda).toMatchObject({ encontrado: true, desde_cache: true });
   });
 
   test('CA-4.2.3 Una palabra que WordNet no conoce ofrece registrarla', async () => {
-    test.fail(true, 'wordnet_cache de init.sql no tiene categoria_gramatical ni familia (500)');
     const respuesta = await api('GET', '/enrichment/family/zzqxwv', 'maria');
     expect(respuesta).toMatchObject({ encontrado: false, accion: { tipo: 'registrar_palabra' } });
   });
