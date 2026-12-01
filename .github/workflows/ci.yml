@@ -40,6 +40,9 @@ jobs:
       - name: Pruebas unitarias con cobertura
         run: npm run test:coverage  # pruebas + coverage/lcov.info para SonarQube
 
+      - name: Sin dependencias circulares
+        run: npx --yes madge@8 --circular --extensions js,jsx src
+        
       # Análisis de calidad: lee sonar-project.properties de la raíz del repo.
       - name: SonarQube Scan
         uses: SonarSource/sonarqube-scan-action@d209202bc7d53ff1cc128f7f907dac145c9d6ae9 # v8.3.0
